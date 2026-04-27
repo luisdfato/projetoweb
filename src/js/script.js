@@ -36,3 +36,4 @@ const precoFinal = precoProduto * (1 -desconto);
 console.log(precoFinal);
 console.log('R$ ${precoFinal.tofixed(2)}')
 
+ 
