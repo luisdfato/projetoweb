@@ -1,69 +1,89 @@
-//METODO DE LIMPEXZA E VALIDÇÃOC
-
- const email="fiap@email.com";
- const emaillimpo= email.trim(); //remove espaços (inicio e fim)
- console.log(emaillimpo)
-
- //Validar verifica se o dominio é valido 
 
 
- if(emaillimpo.includes("@")){
-    console.log("email valido")
- }else{
-    console.log("email invalido")
- }
+//Método de limpeza e validação
 
- //Metodos de transformação de texto (split, tolowCase, Join)
-// DEIXA O TEXTO EM MAIUSCULO OU MINUSCULO tolowCase
- const tituloArtigo="Aprendendo javascript raiz dev";
+const email ="   fiap@emailcom     ";
+const emailLimpo= email.trim(); //remove espaços (Inicio e fim)
+console.log(emailLimpo)
 
- const texto1 =tituloArtigo.toLowerCase();
- console.log(texto1);
-// TRANSFORMA UM TEXTO ARRAY OU SEJ AUMA LISTA 
- const texto2= tituloArtigo.split(" ");
- console.log(texto2);
+//Validar: Verifica se o domínio é válido
 
-// o join faz o inverso ele junta tudo em uma unica string 
+if(emailLimpo.includes("@")){
+    console.log("email válido")
+}else{
+    console.log("email inválido")
+}
 
+//Métodos de transformação de texto (split, toLowCase,Join)
+
+const tituloArtigo= "Aprendendo Javascript RAIZ DEV";
+//DEIXA O TEXTO EM MAIUSCULO OU MINUSCULO toLowCase
+const texto1 =tituloArtigo.toUpperCase();
+console.log(texto1);
+//tranforma um texto em array ou seja em uma lista
+const texto2 = tituloArtigo.split(" ");
+console.log(texto2)
+
+//o join faz o inverso ele junta tudo em uma unica string
 const texto3 = texto2.join("*");
 console.log(texto3);
- 
-// Metodos tofixed 
+
+//metodo tofixed
 
 const precoProduto=199.99;
 const desconto= 0.15; //15%
-const precoFinal = precoProduto * (1 -desconto);
+const precoFinal = precoProduto * (1 - desconto);
 console.log(precoFinal);
-console.log('R$ ${precoFinal.tofixed(2)}')
+console.log(`R$ ${precoFinal.toFixed(2)}`)
 
-//DOM (DOCUMENTO OBJECT MODEL) MODELO DE DOCUMENTO
-//PERMITE O JAVASCRIPT CONVERSAR COM O NAVEGADOR 
-//PARA MANIPULAR O HTML E CSS
+//DOM ( DOCUMENT OBJECT MODEL) MODELO DE DOCUMENTO
+//PERMITE O JAVASCRIPT CONVERSAR COM O NAVEGADOR
+//PARA MANIPULAR O HTML E CSS.
 
 const titulo = document.getElementById("titulo");
-titulo.innerText = "Dom transformando o texto";
-titulo.style.color="blue"; 
+titulo.innerText ="Dom transformando o texto";
+titulo.style.color="blue";
+
 
 const produtos =[
-    {nome:"Teclado Gamer", preco:200 , emporomocao:true},
-    {nome:"Mause Gamer", preco:150 , emporomocao:false},
-    {nome:"Monitor", preco:1300 , emPoromocao:true},
-    {nome:"Pad Mouse", preco:50 , emPoromocao:false},
-]; 
+    {nome:"Teclado Gamer",preco:200,emPromocao:true},
+    {nome:"Mouse Gamer",preco:150,emPromocao:false},
+    {nome:"Monitor",preco:1300,emPromocao:true},
+    {nome:"Pad Mouse",preco:50,emPromocao:false},
+];
 
-console.log(produtos);
-const container = document.getElementById("lista-produtos");
+console.log(produtos)
+const container=document.getElementById("lista-produtos");
+const mostrarTotal = document.getElementById("resultado-total")
 
-function produtosCard (Lista){
-    const htmlprodutos= Lista.map(item => `
+function produtosCard(lista){
+     mostrarTotal.innerText="";
+    const htmlProdutos= lista.map(item => `
         <div class="card">
-        <h3>${item.nome}</h3>
-        <p>Preço R$ ${item.preco}</p>
-        ${item.emPromocao} ? '<span>Promocao</span: ''}
+            <h3>${item.nome}</h3>
+            <p>Preço R$ ${item.preco}</p>
+            ${item.emPromocao ? '<span>Promoção</span>': ''}
         </div>
+        `).join('');//transforma o array em uma unica string
 
-        `).join(""); //transformar o array em uma função 
-
-        container.innerHTML=htmlprodutos
+        container.innerHTML=htmlProdutos;
 }
-produtosCard(produtos);
+
+
+//FILTER - CRIA UMA NOVA LISTA APENAS COM O QUE PESQUISAR
+
+function filtrarPromocoes(){
+    const promocionais = produtos.filter(item => item.emPromocao);
+    produtosCard(promocionais);
+}
+
+//REDUCE - Reduz o array em um unico valor(soma de preços)
+
+function calcularTotal(){
+    const total = produtos.reduce((acumulador,item)=>{
+        return acumulador + item.preco;
+    },0);
+    mostrarTotal.innerText =`Valor Total R$ ${total}`;
+}
+
+
